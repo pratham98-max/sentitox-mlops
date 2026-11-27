@@ -49,7 +49,7 @@ for v in model["versions"]:
             "rejection_reason": t.get("rejection_reason", ""),
         }
     )
-st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.caption(
     "Aliases are the source of truth for serving: the API always loads `production`. "
     "A rejected candidate is tagged `rejected` and never receives the production alias."
@@ -122,7 +122,7 @@ for ev in history:
                 str(creg.get("failed", "—")),
                 str(preg.get("failed", "—")),
             ]
-            st.dataframe(table, hide_index=True, use_container_width=True)
+            st.dataframe(table, hide_index=True, width="stretch")
         dt = details.get("drift_test") if isinstance(details, dict) else None
         if dt:
             st.markdown("**Held-out drifted data** (labelled controlled drift test set)")
@@ -146,7 +146,7 @@ for ev in history:
                     }
                 ),
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
         gates = details.get("gates") if isinstance(details, dict) else None
         if gates:

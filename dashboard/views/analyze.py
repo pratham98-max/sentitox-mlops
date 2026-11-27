@@ -62,10 +62,10 @@ with st.container(border=True):
         )
     max_comments = st.slider("Maximum comments", 50, 1000, 300, step=50)
     b1, b2, _ = st.columns([1, 1, 3])
-    analyze = b1.button("Analyze Video", type="primary", use_container_width=True)
+    analyze = b1.button("Analyze Video", type="primary", width="stretch")
     monitor = b2.button(
         "Monitor Video",
-        use_container_width=True,
+        width="stretch",
         help="Poll for new comments periodically and track drift",
     )
 
@@ -172,7 +172,7 @@ with left:
     m[1].metric("Neutral", f"{s['sentiment']['neutral']:.0%}")
     m[2].metric("Negative", f"{s['sentiment']['negative']:.0%}")
     m[3].metric("Avg confidence", f"{s['sentiment_avg_confidence']:.0%}")
-    st.plotly_chart(dist_bars(s["sentiment"], SENTIMENT_COLORS), use_container_width=True)
+    st.plotly_chart(dist_bars(s["sentiment"], SENTIMENT_COLORS), width="stretch")
 with right:
     st.markdown(
         "### Toxicity  <small style='color:#52514e'>model prediction</small>",
@@ -185,7 +185,7 @@ with right:
     m[3].metric(
         "High-risk", s["high_risk_count"], help=f"toxicity score ≥ {s['high_risk_threshold']}"
     )
-    st.plotly_chart(dist_bars(s["toxicity"], TOXICITY_COLORS), use_container_width=True)
+    st.plotly_chart(dist_bars(s["toxicity"], TOXICITY_COLORS), width="stretch")
 
 trend = pd.DataFrame(s.get("trend", []))
 if len(trend) >= 2:
@@ -208,13 +208,13 @@ if len(trend) >= 2:
                 },
                 "share of comments",
             ),
-            use_container_width=True,
+            width="stretch",
         )
     with t2:
         st.markdown(f"**Toxic share over {basis}**")
         st.plotly_chart(
             trend_lines(trend, "window", {"toxic_rate": TOXICITY_COLORS["toxic"]}, "toxic share"),
-            use_container_width=True,
+            width="stretch",
         )
 
 # ------------------------------------------------------------------ language / vocabulary
@@ -224,7 +224,7 @@ with left:
         "### Language  <small style='color:#52514e'>observed (heuristic detector)</small>",
         unsafe_allow_html=True,
     )
-    st.plotly_chart(dist_bars(res["languages"], LANG_COLORS, LANG_NAMES), use_container_width=True)
+    st.plotly_chart(dist_bars(res["languages"], LANG_COLORS, LANG_NAMES), width="stretch")
 with right:
     st.markdown(
         "### Emerging vocabulary  <small style='color:#52514e'>vs model reference" "</small>",
@@ -238,15 +238,15 @@ with right:
         )
         tabs = st.tabs(["Frequent", "New", "Biggest increases"])
         tabs[0].dataframe(
-            pd.DataFrame(v.get("top_current", [])[:15]), hide_index=True, use_container_width=True
+            pd.DataFrame(v.get("top_current", [])[:15]), hide_index=True, width="stretch"
         )
         tabs[1].dataframe(
-            pd.DataFrame(v.get("new_terms", [])[:15]), hide_index=True, use_container_width=True
+            pd.DataFrame(v.get("new_terms", [])[:15]), hide_index=True, width="stretch"
         )
         tabs[2].dataframe(
             pd.DataFrame(v.get("frequency_shifts", [])[:15]),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.caption("Vocabulary comparison unavailable (too few samples).")
@@ -305,10 +305,10 @@ try:
     md = api("GET", f"/api/v1/report/{rid}?format=md")
     c1, c2, _ = st.columns([1, 1, 3])
     c1.download_button(
-        "Download HTML report", html, f"analysis_{rid}.html", "text/html", use_container_width=True
+        "Download HTML report", html, f"analysis_{rid}.html", "text/html", width="stretch"
     )
     c2.download_button(
-        "Download Markdown", md, f"analysis_{rid}.md", "text/markdown", use_container_width=True
+        "Download Markdown", md, f"analysis_{rid}.md", "text/markdown", width="stretch"
     )
 except APIError as exc:
     st.warning(f"Report unavailable: {exc}")

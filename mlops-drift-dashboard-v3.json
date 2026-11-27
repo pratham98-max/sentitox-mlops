@@ -1,0 +1,23 @@
+{
+  "uid": "mlops-drift",
+  "title": "MLOps Drift Monitoring",
+  "tags": [ "mlops" ],
+  "timezone": "browser",
+  "schemaVersion": 16,
+  "version": 0,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Embedding Drift Score",
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "rawSql": "SELECT CAST(strftime('%s', created_at) AS INT) as time, embedding_score as value, 'Drift Score' as metric FROM drift_events WHERE embedding_score IS NOT NULL ORDER BY time ASC",
+          "refId": "A",
+          "format": "time_series"
+        }
+      ]
+    }
+  ]
+}

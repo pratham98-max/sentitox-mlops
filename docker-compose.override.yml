@@ -1,0 +1,12 @@
+
+services:
+  grafana:
+    image: grafana/grafana-enterprise
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      postgres:
+        condition: service_healthy
+

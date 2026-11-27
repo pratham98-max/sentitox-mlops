@@ -13,8 +13,8 @@ training:
   warmup_ratio: 0.06
   toxicity_loss_weight: 1.0   # lambda in L = L_sent + lambda * L_tox
   fp16: true                  # only used when CUDA is available
-  # Caps for quick runs on a 4 GB laptop GPU; set to null to use the full processed split
-  max_train_per_task: 8000
+  # Full GPU training settings (fast on T4)
+  max_train_per_task: 4000
 
 inference:
   batch_size: 32

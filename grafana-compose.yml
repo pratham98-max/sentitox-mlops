@@ -1,0 +1,13 @@
+services:
+  grafana:
+    image: grafana/grafana-enterprise
+    ports:
+      - '3001:3000'
+    volumes:
+      - ./grafana_provisioning:/etc/grafana/provisioning:ro
+      - ./local.db:/data/local.db:ro
+      - ./local.db-wal:/data/local.db-wal:ro
+      - ./local.db-shm:/data/local.db-shm:ro
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=frser-sqlite-datasource

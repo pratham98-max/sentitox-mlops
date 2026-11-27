@@ -25,7 +25,7 @@ models/
 /data/interim/*
 /data/reference/*
 !/data/**/.gitkeep
-local.db
+local.db*
 
 # Reports generated at runtime
 reports/generated/*
