@@ -1,6 +1,6 @@
 # Implementation Plan — Adaptive NLP MLOps Pipeline
 
-Source spec: `claude_code_mlops_master_prompt.md`. Live progress: `PROGRESS.md`.
+Source spec: `mlops_master_prompt.md`. Live progress: `PROGRESS.md`.
 
 ## Phase 0 findings (2026-09-29)
 

@@ -1,7 +1,7 @@
 # PROGRESS — Adaptive NLP MLOps Pipeline
 
 Single running log of what has been done, what was verified, and what comes next.
-Spec: `claude_code_mlops_master_prompt.md` · Plan: `docs/implementation-plan.md`
+Spec: `mlops_master_prompt.md` · Plan: `docs/implementation-plan.md`
 
 Legend: ✅ done & verified · 🟡 done, partially verified · ⛔ blocked / unverified · ⏳ in progress · ⬜ not started
 

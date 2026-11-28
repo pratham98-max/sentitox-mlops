@@ -1,8 +1,8 @@
-# CLAUDE CODE MASTER IMPLEMENTATION PROMPT
+# MLOPS SYSTEM MASTER IMPLEMENTATION SPECIFICATION
 # Adaptive Social Media Sentiment & Toxicity Monitoring
 # with Automated Embedding Drift Detection, Retraining, CI Gating, and Reporting
 
-> **Purpose:** Give this entire file to Claude Code as the implementation specification.
+> **Purpose:** Master implementation specification for the Adaptive NLP MLOps pipeline.
 >
 > **Important:** This is an MLOps project first and an NLP application second. The UI is the demonstration layer. The core academic contribution is the complete, reproducible lifecycle from data ingestion → inference → monitoring → drift detection → retraining → validation → model promotion/rejection → deployment.
 
@@ -2783,7 +2783,7 @@ Both promotion and rejection paths work.
 
 ---
 
-# 55. CLAUDE CODE BEHAVIOR DURING IMPLEMENTATION
+# 55. SYSTEM BEHAVIOR DURING IMPLEMENTATION
 
 At the end of every major phase:
 
@@ -3232,7 +3232,7 @@ FAIL → model rejected → old production model retained
 
 ---
 
-# 64. FINAL INSTRUCTION TO CLAUDE CODE
+# 64. FINAL INSTRUCTION TO IMPLEMENTATION PIPELINE
 
 Do not try to implement everything blindly in one pass.
 
