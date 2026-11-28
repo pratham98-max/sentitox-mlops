@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+from html import escape
 
 import httpx
 import pandas as pd
@@ -36,7 +37,7 @@ STATUS = {  # reserved status palette, always icon + label
     "drift": ("#d03b3b", "🔴", "Drift detected"),
     "insufficient_data": ("#8f8e8a", "⏸️", "Insufficient data"),
 }
-INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e7e6e2"
+INK, MUTED, GRID = "#222b29", "#66716b", "#e3e1da"
 
 
 class APIError(RuntimeError):
@@ -70,9 +71,9 @@ def _layout(fig: go.Figure, height: int) -> go.Figure:
     fig.update_layout(
         height=height,
         margin=dict(l=8, r=8, t=8, b=8),
-        plot_bgcolor="#fcfcfb",
+        plot_bgcolor="#ffffff",
         paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(color=INK, size=13),
+        font=dict(color=INK, size=13, family="Arial, sans-serif"),
         showlegend=False,
         hoverlabel=dict(bgcolor="white"),
     )
@@ -184,5 +185,11 @@ def score_line(
 
 
 def page_header(title: str, subtitle: str) -> None:
-    st.markdown(f"## {title}")
-    st.caption(subtitle)
+    headings = {
+        "Adaptive NLP Monitoring": ("01 / SOCIAL INTELLIGENCE", "Understand the conversation.", ["Sentiment analysis", "Toxicity detection", "Adaptive learning"]),
+        "MLOps Monitoring": ("02 / MODEL OBSERVABILITY", "Stay ahead of data drift.", ["Embedding drift", "Model lineage", "Continuous monitoring"]),
+        "Model Registry & Retraining History": ("03 / MODEL GOVERNANCE", "Better models. Safer releases.", ["MLflow registry", "Validation gates", "Retraining history"]),
+    }
+    eyebrow, headline, tags = headings.get(title, ("SENTITOX", title, []))
+    chips = "".join(f"<span>{escape(t)}</span>" for t in tags)
+    st.markdown(f'<section class="hero"><div class="eyebrow">{escape(eyebrow)}</div><h1>{escape(headline)}</h1><p>{escape(subtitle)}</p><div class="tags">{chips}</div></section>', unsafe_allow_html=True)

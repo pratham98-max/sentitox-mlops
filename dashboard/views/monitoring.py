@@ -55,7 +55,7 @@ c[2].dataframe(
         }
     ),
     hide_index=True,
-    width="stretch",
+    use_container_width=True,
 )
 st.caption(
     f"MLflow run: `{model['run_id']}` — trace any prediction: prediction → model version "
@@ -100,7 +100,7 @@ with g1:
     st.markdown("**Embedding drift (MMD²)** — primary signal")
     st.plotly_chart(
         score_with_threshold(view, "id", "embedding_score", thr["embedding"], "#2a78d6", "MMD²"),
-        width="stretch",
+        use_container_width=True,
     )
 with g2:
     st.markdown("**Vocabulary change (out-of-reference token rate)**")
@@ -112,7 +112,7 @@ with g2:
             "#4a3aa7",
             "OOV rate",
         ),
-        width="stretch",
+        use_container_width=True,
     )
     st.caption("Supporting evidence only — vocabulary change never triggers retraining alone.")
 g3, g4 = st.columns(2)
@@ -122,7 +122,7 @@ with g3:
         score_with_threshold(
             view, "id", "language_score", thr["language"], "#1baf7a", "TV distance"
         ),
-        width="stretch",
+        use_container_width=True,
     )
 with g4:
     st.markdown("**Prediction distribution shift (TV distance)**")
@@ -130,7 +130,7 @@ with g4:
         score_with_threshold(
             view, "id", "prediction_score", thr["prediction"], "#eb6834", "TV distance"
         ),
-        width="stretch",
+        use_container_width=True,
     )
 st.caption("x-axis: drift event id (chronological)")
 
@@ -160,12 +160,12 @@ g5, g6 = st.columns(2)
 with g5:
     st.markdown("**Language distribution per window**")
     st.plotly_chart(
-        stacked(view, "language_distribution", LANG_COLORS, LANG_NAMES), width="stretch"
+        stacked(view, "language_distribution", LANG_COLORS, LANG_NAMES), use_container_width=True
     )
 with g6:
     st.markdown("**Predicted sentiment per window**")
     st.plotly_chart(
-        stacked(view, "sentiment_distribution", SENTIMENT_COLORS), width="stretch"
+        stacked(view, "sentiment_distribution", SENTIMENT_COLORS), use_container_width=True
     )
 
 # ------------------------------------------------------------------ events over time
@@ -191,13 +191,13 @@ table = df.sort_values("id", ascending=False)[
         "retraining_status",
     ]
 ]
-st.dataframe(table, hide_index=True, width="stretch")
+st.dataframe(table, hide_index=True, use_container_width=True)
 
 # ------------------------------------------------------------------ monitored videos
 st.markdown("### Monitored videos")
 st.caption(f"Background worker running: **{monitors['worker_running']}**")
 if monitors["monitors"]:
-    st.dataframe(pd.DataFrame(monitors["monitors"]), hide_index=True, width="stretch")
+    st.dataframe(pd.DataFrame(monitors["monitors"]), hide_index=True, use_container_width=True)
     stop = st.selectbox(
         "Stop monitoring", [m["content_id"] for m in monitors["monitors"] if m["active"]] or ["—"]
     )
