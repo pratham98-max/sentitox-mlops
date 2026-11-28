@@ -184,7 +184,6 @@ def score_line(
     return fig
 
 
-
 def page_header(title: str, subtitle: str) -> None:
     headings = {
         "Adaptive NLP Monitoring": (
@@ -204,9 +203,7 @@ def page_header(title: str, subtitle: str) -> None:
         ),
     }
 
-    eyebrow, headline, tags = headings.get(
-        title, ("SENTITOX", title, [])
-    )
+    eyebrow, headline, tags = headings.get(title, ("SENTITOX", title, []))
 
     chips = "".join(f"<span>{escape(t)}</span>" for t in tags)
     tags_html = f'<div class="tags">{chips}</div>' if tags else ""
@@ -214,9 +211,9 @@ def page_header(title: str, subtitle: str) -> None:
     st.markdown(
         f'<section class="hero">'
         f'<div class="eyebrow">{escape(eyebrow)}</div>'
-        f'<h1>{escape(headline)}</h1>'
-        f'<p>{escape(subtitle)}</p>'
-        f'{tags_html}'
-        f'</section>',
+        f"<h1>{escape(headline)}</h1>"
+        f"<p>{escape(subtitle)}</p>"
+        f"{tags_html}"
+        f"</section>",
         unsafe_allow_html=True,
     )
