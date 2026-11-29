@@ -186,10 +186,34 @@ def score_line(
 
 def page_header(title: str, subtitle: str) -> None:
     headings = {
-        "Adaptive NLP Monitoring": ("01 / SOCIAL INTELLIGENCE", "Understand the conversation.", ["Sentiment analysis", "Toxicity detection", "Adaptive learning"]),
-        "MLOps Monitoring": ("02 / MODEL OBSERVABILITY", "Stay ahead of data drift.", ["Embedding drift", "Model lineage", "Continuous monitoring"]),
-        "Model Registry & Retraining History": ("03 / MODEL GOVERNANCE", "Better models. Safer releases.", ["MLflow registry", "Validation gates", "Retraining history"]),
+        "Adaptive NLP Monitoring": (
+            "01 / SOCIAL INTELLIGENCE",
+            "Understand the conversation.",
+            ["Sentiment analysis", "Toxicity detection", "Adaptive learning"],
+        ),
+        "MLOps Monitoring": (
+            "02 / MODEL OBSERVABILITY",
+            "Stay ahead of data drift.",
+            [],
+        ),
+        "Model Registry & Retraining History": (
+            "03 / MODEL GOVERNANCE",
+            "Better models. Safer releases.",
+            ["MLflow registry", "Validation gates", "Retraining history"],
+        ),
     }
+
     eyebrow, headline, tags = headings.get(title, ("SENTITOX", title, []))
+
     chips = "".join(f"<span>{escape(t)}</span>" for t in tags)
-    st.markdown(f'<section class="hero"><div class="eyebrow">{escape(eyebrow)}</div><h1>{escape(headline)}</h1><p>{escape(subtitle)}</p><div class="tags">{chips}</div></section>', unsafe_allow_html=True)
+    tags_html = f'<div class="tags">{chips}</div>' if tags else ""
+
+    st.markdown(
+        f'<section class="hero">'
+        f'<div class="eyebrow">{escape(eyebrow)}</div>'
+        f"<h1>{escape(headline)}</h1>"
+        f"<p>{escape(subtitle)}</p>"
+        f"{tags_html}"
+        f"</section>",
+        unsafe_allow_html=True,
+    )
