@@ -38,3 +38,7 @@ reports/evaluation/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Presentation & Review Notes
+docs/company-review-presentation-script.md
+
